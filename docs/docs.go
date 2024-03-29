@@ -81,6 +81,17 @@ const docTemplate = `{
                     "transactions"
                 ],
                 "summary": "Add a new transaction",
+                "parameters": [
+                    {
+                        "description": "Transaction object",
+                        "name": "transaction",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/domain.Transaction"
+                        }
+                    }
+                ],
                 "responses": {
                     "200": {
                         "description": "OK",

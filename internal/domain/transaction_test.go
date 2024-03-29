@@ -5,13 +5,14 @@ import (
 	"github.com/stretchr/testify/assert"
 	"testing"
 	"time"
+	"traive-engineering-challenge/internal/support"
 )
 
 func TestTransaction(t *testing.T) {
 	t.Run("A valid Transaction Domain", func(t *testing.T) {
 		id := uuid.New()
 		userID := uuid.New()
-		origin := "desktop-web"
+		origin := support.DesktopWeb
 		transactionType := TransactionTypeCredit
 		amount := int64(1000)
 		createdAt := time.Now()
@@ -37,7 +38,7 @@ func TestTransaction(t *testing.T) {
 		transaction := Transaction{
 			ID:              uuid.New(),
 			UserID:          uuid.New(),
-			Origin:          "desktop-web",
+			Origin:          support.DesktopWeb,
 			TransactionType: TransactionType(3),
 			Amount:          int64(1000),
 			CreatedAt:       time.Now(),

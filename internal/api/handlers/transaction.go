@@ -31,6 +31,7 @@ const (
 // @tags transactions
 // @Accept json
 // @Produce json
+// @Param transaction body domain.Transaction true "Transaction object"
 // @Success 200 {array} domain.Transaction
 // @Failure 500 {object} httperrors.HTTPError
 // @Failure 400 {object} httperrors.HTTPError
