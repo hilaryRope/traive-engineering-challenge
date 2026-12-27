@@ -152,7 +152,7 @@ func TestListTransactions(t *testing.T) {
 		int64(500),
 	)
 
-	transactions := support.ValidDomainTransactionList(*transactionOne, *transactionTwo)
+	transactions := support.ValidDomainTransactionList(transactionOne, transactionTwo)
 
 	tests := []struct {
 		name           string

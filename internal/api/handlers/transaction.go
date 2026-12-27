@@ -31,6 +31,7 @@ const (
 // @tags transactions
 // @Accept json
 // @Produce json
+// @Param transaction body domain.Transaction true "Transaction object"
 // @Success 200 {array} domain.Transaction
 // @Failure 500 {object} httperrors.HTTPError
 // @Failure 400 {object} httperrors.HTTPError
@@ -39,7 +40,7 @@ func CreateTransaction(app service.TransactionService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		// Initialize tracer with the operation name
 		tr := otel.Tracer("CreateTransaction")
-		_, span := tr.Start(r.Context(), "Handling CreateTransaction request")
+		ctx, span := tr.Start(r.Context(), "Handling CreateTransaction request")
 		defer span.End()
 
 		var transaction domain.Transaction
@@ -49,7 +50,7 @@ func CreateTransaction(app service.TransactionService) http.HandlerFunc {
 			return
 		}
 
-		_, err := app.CreateTransaction(r.Context(), transaction)
+		_, err := app.CreateTransaction(ctx, transaction)
 		defer span.End()
 		if err != nil {
 			sendError(w, httperrors.NewHTTPError(support.ErrFailedToCreateTransaction, http.StatusInternalServerError))
@@ -81,7 +82,7 @@ func CreateTransaction(app service.TransactionService) http.HandlerFunc {
 func ListTransactions(app service.TransactionService) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		tr := otel.Tracer("ListTransactions")
-		_, span := tr.Start(r.Context(), "Handling ListTransactions request")
+		ctx, span := tr.Start(r.Context(), "Handling ListTransactions request")
 		defer span.End()
 
 		// Extract 'page' and 'pageSize' from query parameters
@@ -91,7 +92,7 @@ func ListTransactions(app service.TransactionService) http.HandlerFunc {
 		opts := extractAndBuildFilterParams(r)
 
 		// Create a new context with the page and pageSize values
-		ctxWithPagination := context.WithValue(r.Context(), PageKey, page)
+		ctxWithPagination := context.WithValue(ctx, PageKey, page)
 		ctxWithPagination = context.WithValue(ctxWithPagination, pageSize, pageSize)
 
 		transactions, err := app.ListTransactions(ctxWithPagination, opts...)

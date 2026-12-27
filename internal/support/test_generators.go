@@ -6,7 +6,7 @@ import (
 	"traive-engineering-challenge/internal/domain"
 )
 
-func ValidDomainTransactionList(transactions ...domain.Transaction) []domain.Transaction {
+func ValidDomainTransactionList(transactions ...*domain.Transaction) []*domain.Transaction {
 	return transactions
 }
 func ValidDomainTransaction(

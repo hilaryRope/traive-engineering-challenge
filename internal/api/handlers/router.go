@@ -15,7 +15,6 @@ func NewRouter(app api.Application) http.Handler {
 		httpSwagger.URL("/swagger/doc.json"),
 	))
 
-	// Use toHTTPHandlerFunc directly without the otelhttp prefix
 	r.Post("/v1/transactions", toHTTPHandlerFunc(otelhttp.NewHandler(CreateTransaction(app.TransactionService), "CreateTransaction")))
 	r.Get("/v1/transactions", toHTTPHandlerFunc(otelhttp.NewHandler(ListTransactions(app.TransactionService), "ListTransactions")))
 	return r

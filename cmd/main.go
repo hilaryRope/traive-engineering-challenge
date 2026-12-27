@@ -2,7 +2,6 @@ package main
 
 import (
 	"database/sql"
-	"fmt"
 	log "github.com/sirupsen/logrus"
 	"net/http"
 	_ "traive-engineering-challenge/docs"
@@ -12,6 +11,8 @@ import (
 	"traive-engineering-challenge/internal/repository/postgres"
 )
 
+const addr = ":8080"
+
 // @title Transaction API
 // @description API for creating and retrieving transactions
 // @version 1.0
@@ -20,7 +21,7 @@ func main() {
 
 	log.SetFormatter(&log.JSONFormatter{})
 
-	fmt.Println("Starting application ...")
+	log.Println("Starting the application ...")
 
 	cfg, err := config.LoadConfig()
 	if err != nil {
@@ -41,13 +42,12 @@ func main() {
 
 	repo, err := postgres.NewRepository(dbConn)
 	if err != nil {
-		log.WithError(err).Fatal("Failed to initialize repository")
+		log.WithError(err).Fatal("Failed to initialise the repository")
 	}
 
 	app := api.NewApplication(repo)
 	router := handlers.NewRouter(app)
 
-	const addr = ":8080"
 	log.Printf("Starting server on %s", addr)
 	if err := http.ListenAndServe(addr, router); err != nil {
 		log.WithError(err).Fatal("Failed to start server")
